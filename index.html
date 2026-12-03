@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103c64">
+<title>Jelajah Budaya Nusantara</title>
+<style>
+:root{--navy:#103c64;--blue:#69b7e8;--yellow:#f9d66b;--green:#4f9b70;--orange:#f39b42;--paper:#f4f8fc;--ink:#17324d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(115deg,#103c64,#176b91);color:white;padding:20px clamp(18px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.3px;font-size:1.15rem}.brand span{color:var(--yellow)}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 15px;font-weight:750}
+nav button{background:#ffffff1c;color:white}nav button.active,nav button:hover{background:var(--yellow);color:var(--navy)}
+.hero{padding:44px clamp(18px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;background:linear-gradient(135deg,#e5f4ff,#fff8df)}
+.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:2px;color:#28769b;font-weight:900}
+h1{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.03;margin:12px 0;color:var(--navy)}
+.hero p{font-size:1.08rem;line-height:1.7;max-width:620px}.primary{background:var(--orange);color:#39220a;padding:13px 20px}.secondary{background:#e5f2fb;color:var(--navy)}
+.globe-wrap{display:grid;place-items:center;min-height:280px}
+.globe{width:min(290px,70vw);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;cursor:grab;box-shadow:inset -25px -18px 35px #061e3d88,inset 14px 10px 24px #ffffffaa,0 22px 35px #103c6433;background:radial-gradient(circle at 32% 28%,#b9e8ff 0 8%,#49a9d4 40%,#17608f 72%,#0b345e 100%);border:5px solid #ffffffb5;touch-action:pan-y}
+.globe:before{content:"";position:absolute;inset:8% -10%;border-radius:50%;background:
+radial-gradient(ellipse at 32% 30%,#6eaa67 0 10%,transparent 10.5%),
+radial-gradient(ellipse at 38% 38%,#80b96c 0 15%,transparent 15.5%),
+radial-gradient(ellipse at 65% 54%,#7cad60 0 13%,transparent 13.5%),
+radial-gradient(ellipse at 76% 68%,#91bd70 0 8%,transparent 8.5%),
+radial-gradient(ellipse at 53% 20%,#80b96c 0 7%,transparent 7.5%);
+filter:drop-shadow(2px 2px 1px #153d35);transform:rotate(-12deg) scaleX(1.08)}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 38%,#001b3d55 100%),radial-gradient(ellipse at 30% 20%,#fff8 0,transparent 42%);pointer-events:none}
+.globe-label{position:absolute;z-index:2;bottom:18px;left:0;right:0;text-align:center;color:white;font-weight:900;text-shadow:0 2px 5px #002}
+main{padding:28px clamp(18px,5vw,64px) 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:12px 0 20px}
+h2{color:var(--navy);font-size:1.65rem;margin:0}.muted{color:#5c7288}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:white;border:1px solid #dce8f1;border-radius:14px;padding:10px 14px;font-weight:800;color:var(--navy)}
+.region-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0 26px}
+.region{background:white;border:2px solid #dbe8f2;border-radius:16px;padding:15px;text-align:left;color:var(--navy);min-height:88px;transition:.15s}
+.region strong{display:block;font-size:1rem}.region small{color:#668096}.region.selected,.region:hover{border-color:var(--orange);background:#fff8e5;transform:translateY(-2px)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:210px;border:1px solid #cbdce9;border-radius:12px;padding:12px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #dce8f1;border-radius:16px;padding:17px;box-shadow:0 5px 18px #103c6409}
+.card .tag{display:inline-block;background:#e7f4fc;color:#246b91;border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}
+.card h3{margin:10px 0 4px;color:var(--navy)}.card p{margin:0 0 14px;color:#60758a;font-size:.9rem}
+.card button{background:var(--navy);color:white;width:100%}
+.panel{margin-top:30px;background:white;border:1px solid #dce8f1;border-radius:18px;padding:22px}
+.quiz-question{font-size:1.12rem;font-weight:800;margin:14px 0}
+.answers{display:flex;gap:10px;flex-wrap:wrap}.answers button{background:#e8f2f9;color:var(--navy)}.answers button:hover{background:var(--yellow)}
+.feedback{font-weight:800;margin-top:12px;min-height:24px}.score{font-weight:900;color:var(--green)}
+footer{text-align:center;padding:25px;color:#6c8195;background:#eaf2f8;font-size:.88rem}
+.modal{display:none;position:fixed;inset:0;background:#061a2dcc;z-index:10;padding:18px;place-items:center}.modal.show{display:grid}
+.modal-box{background:white;border-radius:20px;padding:24px;width:min(560px,100%);max-height:85vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.close{background:#edf3f8;color:var(--navy)}.culture-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.culture-item{background:#f2f7fb;border-radius:12px;padding:12px}.culture-item b{display:block;color:var(--navy);font-size:.85rem}.culture-item span{font-size:.85rem;color:#647b90}
+@media(max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.globe-wrap{min-height:230px}.globe{width:220px}.culture-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🧭 JELAJAH <span>BUDAYA NUSANTARA</span></div>
+  <nav><button class="active" data-scroll="beranda">Beranda</button><button data-scroll="wilayah">Jelajah Provinsi</button><button data-scroll="kuis">Kuis</button></nav>
+</header>
+<section class="hero" id="beranda">
+ <div><div class="eyebrow">Misi Penjelajah Indonesia</div><h1>Kenali Budaya,<br>Jelajahi Nusantara!</h1>
+ <p>Selamat datang, Penjelajah! Pilih wilayah Indonesia, temukan 38 provinsi, dan bersiaplah mengenal kekayaan budaya Nusantara.</p>
+ <button class="primary" onclick="document.getElementById('wilayah').scrollIntoView({behavior:'smooth'})">MULAI JELAJAH →</button></div>
+ <div class="globe-wrap"><div class="globe" id="globe" aria-label="Ilustrasi globe yang dapat digeser"><div class="globe-label">🌏 INDONESIA</div></div></div>
+</section>
+<main>
+ <section id="wilayah">
+  <div class="section-head"><div><div class="eyebrow">Pilih tujuanmu</div><h2>Jelajahi 7 Wilayah Nusantara</h2><div class="muted">Pilih salah satu wilayah untuk melihat provinsinya.</div></div><div class="stats"><div class="stat">🇮🇩 38 Provinsi</div><div class="stat">🗺️ 7 Wilayah</div></div></div>
+  <div class="region-list" id="regions"></div>
+  <div class="toolbar"><input id="search" type="search" placeholder="Cari nama provinsi..."><button class="secondary" id="all">Tampilkan semua</button></div>
+  <div class="grid" id="provinces"></div>
+ </section>
+ <section class="panel" id="kuis">
+  <div class="eyebrow">Uji pengetahuanmu</div><h2>Kuis Penjelajah</h2>
+  <p class="muted">Jawab pertanyaan sederhana tentang pembagian wilayah Indonesia.</p>
+  <div class="quiz-question" id="question">Provinsi Aceh berada di wilayah mana?</div>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="score">Skor: <span id="score">0</span></div>
+  <button class="secondary" id="next" style="margin-top:12px">Pertanyaan berikutnya</button>
+ </section>
+</main>
+<footer>Media Pembelajaran Interaktif • Jelajah Budaya Nusantara • Untuk siswa SD/MI</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><div class="modal-top"><div><div class="eyebrow">Kartu Provinsi</div><h2 id="modalTitle"></h2></div><button class="close" id="close">✕</button></div><p id="modalRegion" class="muted"></p><p>Kenali kekayaan budaya daerah ini. Informasi budaya akan dilengkapi dan diverifikasi sebelum media digunakan dalam pembelajaran.</p><div class="culture-list">
+ <div class="culture-item"><b>🏡 Rumah adat</b><span>Konten akan dilengkapi</span></div><div class="culture-item"><b>👘 Pakaian adat</b><span>Konten akan dilengkapi</span></div>
+ <div class="culture-item"><b>💃 Tarian tradisional</b><span>Konten akan dilengkapi</span></div><div class="culture-item"><b>🎵 Alat musik</b><span>Konten akan dilengkapi</span></div>
+ <div class="culture-item"><b>🍲 Makanan khas</b><span>Konten akan dilengkapi</span></div><div class="culture-item"><b>🎨 Karya budaya</b><span>Konten akan dilengkapi</span></div>
+ </div></div></div>
+<script>
+const regions = [
+{name:"Sumatra",icon:"🌴",provinces:["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Bengkulu","Lampung","Kepulauan Bangka Belitung"]},
+{name:"Jawa",icon:"🏙️",provinces:["DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten"]},
+{name:"Bali–Nusa Tenggara",icon:"🌺",provinces:["Bali","Nusa Tenggara Barat","Nusa Tenggara Timur"]},
+{name:"Kalimantan",icon:"🌳",provinces:["Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara"]},
+{name:"Sulawesi",icon:"🐚",provinces:["Sulawesi Utara","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Sulawesi Barat"]},
+{name:"Maluku",icon:"⛵",provinces:["Maluku","Maluku Utara"]},
+{name:"Papua",icon:"🦜",provinces:["Papua","Papua Barat","Papua Selatan","Papua Tengah","Papua Pegunungan","Papua Barat Daya"]}
+];
+let selected="";let score=0;let qIndex=0;
+const $=id=>document.getElementById(id);
+function renderRegions(){
+ $("regions").innerHTML=regions.map(r=>`<button class="region ${selected===r.name?'selected':''}" data-region="${r.name}"><strong>${r.icon} ${r.name}</strong><small>${r.provinces.length} provinsi</small></button>`).join("");
+ document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{selected=b.dataset.region;renderRegions();renderProvinces()});
+}
+function renderProvinces(){
+ const term=$("search").value.toLowerCase();
+ const list=regions.filter(r=>!selected||r.name===selected).flatMap(r=>r.provinces.map(p=>({name:p,region:r.name,icon:r.icon}))).filter(p=>p.name.toLowerCase().includes(term));
+ $("provinces").innerHTML=list.length?list.map(p=>`<article class="card"><span class="tag">${p.icon} ${p.region}</span><h3>${p.name}</h3><p>Jelajahi identitas dan kekayaan budaya daerah.</p><button data-province="${p.name}" data-parent="${p.region}">Buka kartu provinsi</button></article>`).join(""):'<p class="muted">Provinsi tidak ditemukan.</p>';
+ document.querySelectorAll("[data-province]").forEach(b=>b.onclick=()=>openProvince(b.dataset.province,b.dataset.parent));
+}
+function openProvince(name,region){$("modalTitle").textContent=name;$("modalRegion").textContent="Wilayah: "+region;$("modal").classList.add("show")}
+$("close").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+$("search").oninput=renderProvinces;
+$("all").onclick=()=>{selected="";$("search").value="";renderRegions();renderProvinces()};
+const quiz=[
+{q:"Provinsi Aceh berada di wilayah mana?",a:["Sumatra","Jawa","Papua"],c:"Sumatra"},
+{q:"Provinsi Bali termasuk wilayah mana?",a:["Maluku","Bali–Nusa Tenggara","Sulawesi"],c:"Bali–Nusa Tenggara"},
+{q:"Provinsi Gorontalo berada di wilayah mana?",a:["Kalimantan","Sulawesi","Jawa"],c:"Sulawesi"},
+{q:"Papua Barat Daya termasuk kelompok wilayah mana?",a:["Papua","Sumatra","Maluku"],c:"Papua"},
+{q:"Provinsi Banten berada di pulau/wilayah mana?",a:["Jawa","Kalimantan","Sulawesi"],c:"Jawa"},
+{q:"Kalimantan Utara termasuk wilayah mana?",a:["Maluku","Kalimantan","Bali–Nusa Tenggara"],c:"Kalimantan"}
+];
+function showQuiz(){
+ const item=quiz[qIndex%quiz.length];$("question").textContent=item.q;$("feedback").textContent="";
+ $("answers").innerHTML=item.a.map(a=>`<button data-answer="${a}">${a}</button>`).join("");
+ document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);if(b.dataset.answer===item.c){score+=10;$("feedback").textContent="Benar! Hebat, Penjelajah!";$("feedback").style.color="#328454"}else{$("feedback").textContent="Belum tepat. Jawaban: "+item.c;$("feedback").style.color="#b45b36"}$("score").textContent=score});
+}
+$("next").onclick=()=>{qIndex++;showQuiz()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:"smooth"}));
+let dragging=false,lastX=0,rotation=0;const globe=$("globe");
+globe.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;globe.setPointerCapture(e.pointerId);globe.style.cursor="grabbing"});
+globe.addEventListener("pointermove",e=>{if(!dragging)return;rotation+=(e.clientX-lastX)*.5;lastX=e.clientX;globe.style.transform=`rotateY(${rotation}deg) rotateZ(-4deg)`});
+globe.addEventListener("pointerup",()=>{dragging=false;globe.style.cursor="grab"});
+renderRegions();renderProvinces();showQuiz();
+</script>
+</body>
+</html>
